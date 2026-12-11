@@ -1,6 +1,12 @@
 SkillStar - What's new
 ======================
 
+1.2.3
+-----
+- A placeholder title from a file's metadata (such as "__" in some
+  PDFs) is no longer shown as the document's name: the file name is
+  shown instead. Documents read earlier are corrected on start.
+
 1.2.2
 -----
 - When the view tabs do not fit in the window, the ones that fit
