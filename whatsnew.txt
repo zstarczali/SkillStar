@@ -1,11 +1,8 @@
 SkillStar - What's new
 ======================
 
-1.2.3
+1.2.4
 -----
-- A placeholder title from a file's metadata (such as "__" in some
-  PDFs) is no longer shown as the document's name: the file name is
-  shown instead. Documents read earlier are corrected on start.
 - Local AI with Ollama: Settings -> AI -> AI provider -> "Ollama
   (local model)". The model runs on this computer (or on a machine
   of the local network), so no API key is needed, it costs nothing
@@ -20,6 +17,12 @@ SkillStar - What's new
   the AI works (Esc or closing the panel stops it too); "Fill in with
   AI" and "Description with AI" turn into Stop while they run, and the
   status bar has a Stop button while a document description is written.
+
+1.2.3
+-----
+- A placeholder title from a file's metadata (such as "__" in some
+  PDFs) is no longer shown as the document's name: the file name is
+  shown instead. Documents read earlier are corrected on start.
 
 1.2.2
 -----
