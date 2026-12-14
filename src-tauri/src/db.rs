@@ -141,7 +141,21 @@ fn migrate(c: &Connection) -> rusqlite::Result<()> {
     if !has("chat_turns", "web")? {
         c.execute_batch("ALTER TABLE chat_turns ADD COLUMN web TEXT NOT NULL DEFAULT '[]'")?;
     }
+    // earlier versions took placeholder titles such as "__" from the file's metadata
+    let junk = {
+        let mut st = c.prepare("SELECT id, title FROM documents WHERE title <> ''")?;
+        let rows = st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?.collect::<Result<Vec<_>, _>>()?;
+        rows.into_iter().filter(|(_, t)| !real_title(t)).map(|(id, _)| id).collect::<Vec<_>>()
+    };
+    for id in junk {
+        c.execute("UPDATE documents SET title = '' WHERE id = ?1", params![id])?;
+    }
     Ok(())
+}
+
+/// A title from a file's metadata counts only if it has a letter or digit: some PDFs carry "__" or "-" there.
+pub fn real_title(t: &str) -> bool {
+    t.chars().any(char::is_alphanumeric)
 }
 
 #[cfg(test)]
@@ -454,7 +468,7 @@ pub fn store_result(c: &mut Connection, id: i64, x: &crate::extract::Extracted, 
     tx.execute(
         "UPDATE documents SET status='done', error='', pages=?2, ocr_pages=?3, chars=?4, sha=?5, size=?6, mtime=?7, processed=?8,
            title = CASE WHEN title = '' THEN ?9 ELSE title END WHERE id=?1",
-        params![id, x.pages.len() as i64, ocr, chars, sha, size, mtime, now(), x.title.clone().unwrap_or_default()],
+        params![id, x.pages.len() as i64, ocr, chars, sha, size, mtime, now(), x.title.clone().filter(|t| real_title(t)).unwrap_or_default()],
     )
     .map_err(e)?;
     tx.commit().map_err(e)?;
@@ -699,6 +713,12 @@ fn run_search(c: &Connection, skill_id: i64, m: &str, limit: i64, scope: i64) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn placeholder_titles_are_not_titles() {
+        assert!(!real_title("__") && !real_title(" - ") && !real_title(""));
+        assert!(real_title("Kézikönyv") && real_title("C64") && real_title("Программирование"));
+    }
     use crate::extract::{Extracted, PageText};
 
     #[test]
