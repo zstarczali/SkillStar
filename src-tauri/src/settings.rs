@@ -63,13 +63,19 @@ pub struct Settings {
     // ── AI ──
     /// AI features are shown only when switched on
     pub ai_enabled: bool,
-    /// "anthropic" | "deepseek" | "claude-cli"
+    /// "anthropic" | "deepseek" | "claude-cli" | "ollama"
     pub ai_provider: String,
     pub claude_cli_path: String,
     pub anthropic_api_key: String,
     pub ai_model: String,
     pub deepseek_api_key: String,
     pub deepseek_model: String,
+    /// Ollama server address (empty = http://localhost:11434)
+    pub ollama_url: String,
+    /// Local model run by Ollama, e.g. "qwen3:30b-a3b"
+    pub ollama_model: String,
+    /// Context window asked from Ollama (tokens)
+    pub ollama_ctx: u32,
     /// "hu" | "en"
     pub ai_language: String,
 
@@ -108,6 +114,9 @@ impl Default for Settings {
             ai_model: "claude-opus-5-5".into(),
             deepseek_api_key: String::new(),
             deepseek_model: "deepseek-flash".into(),
+            ollama_url: String::new(),
+            ollama_model: String::new(),
+            ollama_ctx: crate::ollama::DEFAULT_CTX,
             ai_language: "hu".into(),
             update_server: String::new(),
             update_check: true,
@@ -123,13 +132,18 @@ impl Settings {
         match self.ai_provider.as_str() {
             "deepseek" => &self.deepseek_api_key,
             "claude-cli" => &self.claude_cli_path,
+            "ollama" => &self.ollama_url,
             _ => &self.anthropic_api_key,
         }
     }
 
     /// Model id of the selected AI provider.
     pub fn ai_model_id(&self) -> &str {
-        if self.ai_provider == "deepseek" { &self.deepseek_model } else { &self.ai_model }
+        match self.ai_provider.as_str() {
+            "deepseek" => &self.deepseek_model,
+            "ollama" => &self.ollama_model,
+            _ => &self.ai_model,
+        }
     }
 }
 
@@ -145,6 +159,7 @@ impl SettingsStore {
             .ok()
             .and_then(|s| serde_json::from_str::<Settings>(&s).ok())
             .unwrap_or_default();
+        crate::ollama::set_ctx(data.ollama_ctx);
         SettingsStore { path, data: Mutex::new(data) }
     }
 
@@ -161,6 +176,7 @@ impl SettingsStore {
         let tmp = self.path.with_extension("json.tmp");
         std::fs::write(&tmp, json).map_err(|e| e.to_string())?;
         std::fs::rename(&tmp, &self.path).map_err(|e| e.to_string())?;
+        crate::ollama::set_ctx(s.ollama_ctx);
         *self.data.lock().unwrap() = s;
         Ok(())
     }

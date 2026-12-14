@@ -1,6 +1,22 @@
 SkillStar - What's new
 ======================
 
+1.2.3
+-----
+- Local AI with Ollama: Settings -> AI -> AI provider -> "Ollama
+  (local model)". The model runs on this computer (or on a machine
+  of the local network), so no API key is needed, it costs nothing
+  and the text never leaves the machine. The installed models are
+  listed from the Ollama server; the context window (8K-128K tokens)
+  sets how much text the model sees at once, longer input is cut.
+  Used for every AI feature: descriptions and questions (not the web search, which needs the Anthropic API).
+  Thinking models (qwen3, deepseek-r1...) work too: only the answer
+  is shown. Token use appears in the AI usage counter.
+- AI requests can be stopped: the AI panel has a Stop button while
+  the AI works (Esc or closing the panel stops it too); "Fill in with
+  AI" and "Description with AI" turn into Stop while they run, and the
+  status bar has a Stop button while a document description is written.
+
 1.2.2
 -----
 - When the view tabs do not fit in the window, the ones that fit
