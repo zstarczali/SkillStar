@@ -96,7 +96,7 @@ Every format folder has its own `README.md` with the steps. In short:
 
 ## AI setup
 
-Turn on **Settings → AI → Turn on the AI features**, then choose **Anthropic Claude (API key)**, **Claude Code CLI (your own login)** or **DeepSeek** — the same options as in GitStar. When off, SkillStar contacts no AI provider and shows no AI buttons.
+Turn on **Settings → AI → Turn on the AI features**, then choose **Anthropic Claude (API key)**, **Claude Code CLI (your own login)**, **DeepSeek** or **Ollama (local model)** — the same options as in GitStar. When off, SkillStar contacts no AI provider and shows no AI buttons.
 
 ## Keyboard shortcuts
 

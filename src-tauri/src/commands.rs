@@ -632,7 +632,11 @@ pub async fn ai_describe(state: State<'_, AppState>, id: i64) -> Result<Describe
     if pages.is_empty() {
         return Err(tr("A dokumentum még nincs feldolgozva.", "The document has not been processed yet."));
     }
-    let budget = if cfg.ai_provider == "deepseek" { 60_000 } else { 120_000 };
+    let budget = match cfg.ai_provider.as_str() {
+        "deepseek" => 60_000,
+        "ollama" => crate::ollama::max_input_chars().min(120_000),
+        _ => 120_000,
+    };
     let (text, truncated) = sample(&pages, budget);
     let mut user = format!("FILE: {}\nPAGES: {}\n", doc.name, pages.len());
     if !outline.is_empty() {
@@ -694,6 +698,8 @@ pub async fn ai_ask(state: State<'_, AppState>, id: i64, question: String, histo
     let use_web = web.unwrap_or(false);
     let cfg = state.settings.get();
     ai_check(&cfg)?;
+    // Stop during the query rewrite must not let the answer request start
+    let gen = ai::cancel_gen();
     let question = question.trim().to_string();
     if question.is_empty() {
         return Err(tr("Írj be egy kérdést.", "Type a question."));
@@ -748,6 +754,9 @@ pub async fn ai_ask(state: State<'_, AppState>, id: i64, question: String, histo
             }
         }
     }
+    if ai::cancel_gen() != gen {
+        return Err(ai::cancelled_msg());
+    }
     // search by meaning too when the vector index covers (nearly) every page: a half-built
     // index would pull every answer into the documents that already have vectors
     let mut vec_hits: Vec<Vec<(i64, i64, usize, f32)>> = vec![];
@@ -765,7 +774,9 @@ pub async fn ai_ask(state: State<'_, AppState>, id: i64, question: String, histo
         }
     }
     let qs = queries.clone();
-    let sources = state.with_db(|c| rag::retrieve(c, skill, &qs, &vec_hits, 14, 60_000))?;
+    // a local model's context window is smaller: leave room for the question and history
+    let rag_budget = if cfg.ai_provider == "ollama" { (crate::ollama::max_input_chars() * 3 / 4).min(60_000) } else { 60_000 };
+    let sources = state.with_db(|c| rag::retrieve(c, skill, &qs, &vec_hits, 14, rag_budget))?;
     if sources.is_empty() && !use_web {
         let text = tr(
             "A keresés nem talált a kérdéshez illő oldalt a dokumentumokban. Próbáld más szavakkal, kapcsold be a „Keresés bővítése AI-val” lehetőséget, vagy keress a weben is.",
@@ -784,6 +795,9 @@ pub async fn ai_ask(state: State<'_, AppState>, id: i64, question: String, histo
         user.push_str("</conversation>\n");
     }
     user.push_str(&format!("\nQuestion: {question}"));
+    if ai::cancel_gen() != gen {
+        return Err(ai::cancelled_msg());
+    }
     let (text, pages) = if use_web {
         ai::complete_web(
             ai::AiRequest {
@@ -872,6 +886,12 @@ pub fn chat_rename(state: State<'_, AppState>, id: i64, title: String) -> Result
 #[tauri::command]
 pub fn chat_delete(state: State<'_, AppState>, id: i64) -> Result<(), String> {
     state.with_db(|c| db::delete_chat(c, id))
+}
+
+/// The Stop button of the AI panel / AI buttons.
+#[tauri::command]
+pub fn ai_cancel() {
+    crate::ai::cancel();
 }
 
 /// Settings → AI → Test: a tiny request with the values typed in the dialog.
