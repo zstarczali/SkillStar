@@ -256,19 +256,23 @@ export async function editDocDlg(ctx, d) {
   const lang = ocrLangSelect(ctx, d.ocr_lang || '');
   const inc = h('input', { type: 'checkbox', checked: d.include });
   const aiOut = h('span.note');
+  let aiRun = null;
   const aiBtn = ctx.aiOn() ? h('button.btn.ai', { type: 'button', disabled: d.status !== 'done' || null, on: { click: async () => {
-    aiBtn.disabled = true;
+    if (aiRun) { aiRun.stopped = true; ctx.aiStop(); return; }
+    const run = (aiRun = { stopped: false });
+    aiBtn.replaceChildren(icon('stop'), t('Leállítás'));
     aiOut.className = 'note';
     aiOut.textContent = t('Az AI dolgozik…');
     try {
       const r = await invoke('ai_describe', { id: d.id });
+      if (run.stopped) throw new Error();
       if (r.title && !title.value.trim()) title.value = r.title;
       summary.value = r.summary;
       useWhen.value = r.use_when;
       aiOut.textContent = '✓ ' + t('Kitöltve – ellenőrizd, majd Mentés.');
       aiOut.className = 'note ok';
-    } catch (e) { aiOut.textContent = '✗ ' + e; aiOut.className = 'note err'; }
-    finally { aiBtn.disabled = false; }
+    } catch (e) { aiOut.textContent = run.stopped ? t('Leállítva.') : '✗ ' + e; aiOut.className = run.stopped ? 'note' : 'note err'; }
+    finally { aiRun = null; aiBtn.replaceChildren(icon('sparkle'), t('Kitöltés AI-val')); }
   } } }, icon('sparkle'), t('Kitöltés AI-val')) : null;
   const body = h('div.settings-grid',
     h('div.field.full.doc-file', icon(KIND_ICON[d.kind] || 'file'), h('span', d.path)),
@@ -642,16 +646,21 @@ export function renderSkillForm(ctx, el) {
   lang.value = sk.language || 'hu';
   f.language = lang;
   const descOut = h('span.note');
+  let descRun = null;
   const aiDesc = ctx.aiOn() ? h('button.btn.ai', { type: 'button', disabled: !sk.done || null, on: { click: async () => {
-    aiDesc.disabled = true;
+    if (descRun) { descRun.stopped = true; ctx.aiStop(); return; }
+    const run = (descRun = { stopped: false });
+    aiDesc.replaceChildren(icon('stop'), t('Leállítás'));
     descOut.className = 'note';
     descOut.textContent = t('Az AI dolgozik…');
     try {
-      f.description.value = await invoke('ai_skill_description', { id: sk.id });
+      const text = await invoke('ai_skill_description', { id: sk.id });
+      if (run.stopped) throw new Error();
+      f.description.value = text;
       descOut.textContent = '✓ ' + t('Kész – ellenőrizd, majd Mentés.');
       descOut.className = 'note ok';
-    } catch (e) { descOut.textContent = '✗ ' + e; descOut.className = 'note err'; }
-    finally { aiDesc.disabled = false; }
+    } catch (e) { descOut.textContent = run.stopped ? t('Leállítva.') : '✗ ' + e; descOut.className = run.stopped ? 'note' : 'note err'; }
+    finally { descRun = null; aiDesc.replaceChildren(icon('sparkle'), t('Leírás AI-val')); }
   } } }, icon('sparkle'), t('Leírás AI-val')) : null;
   const outDir = inp('out_dir', { placeholder: ctx.outRootLabel() });
   const browse = h('button.btn', { type: 'button', on: { click: async () => {
