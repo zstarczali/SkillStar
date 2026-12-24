@@ -1,6 +1,11 @@
 SkillStar - What's new
 ======================
 
+1.2.4
+-----
+- The Donate button in the toolbar and the About dialog is now called
+  "Buy me a coffee" and has a coffee cup icon in the toolbar.
+
 1.2.3
 -----
 - A placeholder title from a file's metadata (such as "__" in some
