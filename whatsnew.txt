@@ -1,6 +1,11 @@
 SkillStar - What's new
 ======================
 
+1.2.6
+-----
+- The sibling program FtpStar is now called FileStar: the About dialog
+  and the documentation use the new name.
+
 1.2.5
 -----
 - The Donate button in the toolbar and the About dialog is now called

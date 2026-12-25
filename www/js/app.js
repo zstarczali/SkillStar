@@ -1019,7 +1019,7 @@ async function aboutDlg() {
     h('div.about-feats', features.map(([ic, l]) => h('span.about-feat', icon(ic), l))),
     h('div.about-info', rows.map(([k, v]) => [h('span.k', k), h('span.v', { title: v }, v)]),
       h('span.k', t('Weboldal')), h('span.v', h('a.about-link', { title: SITE_URL, on: { click: () => invoke('open_url', { url: SITE_URL }).catch((e) => toast(String(e), 'err')) } }, SITE_URL.replace(/^https:\/\//, '')))),
-    h('div.about-foot', t('Rust + Tauri 2. A GitStar testvérprogramja (GitStar, FtpStar, DiffStar, NoteStar). PDF: pdfium (BSD). OCR: Windows.Media.Ocr vagy Tesseract. AI: Anthropic Claude (API vagy Claude Code CLI), DeepSeek vagy helyi modell (Ollama).')),
+    h('div.about-foot', t('Rust + Tauri 2. A GitStar testvérprogramja (GitStar, FileStar, DiffStar, NoteStar). PDF: pdfium (BSD). OCR: Windows.Media.Ocr vagy Tesseract. AI: Anthropic Claude (API vagy Claude Code CLI), DeepSeek vagy helyi modell (Ollama).')),
     h('div.about-free', t('A SkillStar ingyenes, MIT-licencű. Ha hasznos neked, egy kis adománnyal támogathatod a fejlesztést. Köszönöm!')),
     h('div.about-copy', '© 2026 Zsolt Tarczali'));
   const res = await modal({ title: t('Névjegy'), body, buttons: [

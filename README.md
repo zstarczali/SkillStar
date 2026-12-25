@@ -25,15 +25,15 @@
   <a href="https://github.com/zstarczali/SkillStar#readme"><img src="https://img.shields.io/badge/English-ddd" alt="English"></a>
   <a href="https://github.com/zstarczali/SkillStar#readme"><img src="https://img.shields.io/badge/Magyar-ddd" alt="Magyar"></a>
   <a href="https://github.com/zstarczali/GitStar"><img src="https://img.shields.io/badge/sibling-GitStar-8a2be2" alt="GitStar"></a>
-  <a href="https://github.com/zstarczali/FtpStar"><img src="https://img.shields.io/badge/sibling-FtpStar-8a2be2" alt="FtpStar"></a>
+  <a href="https://github.com/zstarczali/FtpStar"><img src="https://img.shields.io/badge/sibling-FileStar-8a2be2" alt="FileStar"></a>
   <a href="https://github.com/zstarczali/DiffStar"><img src="https://img.shields.io/badge/sibling-DiffStar-8a2be2" alt="DiffStar"></a>
   <a href="https://github.com/zstarczali/NoteStar"><img src="https://img.shields.io/badge/sibling-NoteStar-8a2be2" alt="NoteStar"></a>
 </p>
 <!-- badges:end -->
 
-SkillStar turns a pile of **DOCX, PDF, PPTX, ODT, HTML, Markdown and text files** — scanned PDFs too, through **OCR** — into a **Claude skill package**: the full text of every document, page by page, with an index, tables of contents and a keyword index, plus a `SKILL.md` that tells Claude how to search it and cite the sources. Tauri 2 and Rust backend, local SQLite database, no server. It is the sibling of [GitStar](https://github.com/zstarczali/GitStar), [FtpStar](https://github.com/zstarczali/FtpStar), [DiffStar](https://github.com/zstarczali/DiffStar) and [NoteStar](https://github.com/zstarczali/NoteStar) and shares their themes, dialogs and AI setup.
+SkillStar turns a pile of **DOCX, PDF, PPTX, ODT, HTML, Markdown and text files** — scanned PDFs too, through **OCR** — into a **Claude skill package**: the full text of every document, page by page, with an index, tables of contents and a keyword index, plus a `SKILL.md` that tells Claude how to search it and cite the sources. Tauri 2 and Rust backend, local SQLite database, no server. It is the sibling of [GitStar](https://github.com/zstarczali/GitStar), [FileStar](https://github.com/zstarczali/FtpStar), [DiffStar](https://github.com/zstarczali/DiffStar) and [NoteStar](https://github.com/zstarczali/NoteStar) and shares their themes, dialogs and AI setup.
 
-Current version **1.2.5**. See [What's new](whatsnew.txt) for the release history.
+Current version **1.2.6**. See [What's new](whatsnew.txt) for the release history.
 
 ## Features
 
