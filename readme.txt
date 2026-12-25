@@ -1,17 +1,17 @@
 SkillStar Installation Guide
 ===========================
 
-Version 1.2.4
+Version 1.2.5
 -------------
 Skill packages for Claude, Agent Skills (Codex, Gemini CLI, Copilot,
 Cursor), ChatGPT, Gemini, DeepSeek and RAG; questions answered from the
 documents with clickable [n] citations; OCR language per document and
 re-OCR. See whatsnew.txt for the release history.
 
-The main-window Donate button appears after 10 minutes of foreground
-use. The timer pauses while the window is unfocused or hidden and
-resets each time SkillStar starts. You can also donate from the About
-dialog at any time.
+The main-window "Buy me a coffee" button appears after 10 minutes of
+foreground use. The timer pauses while the window is unfocused or hidden
+and resets each time SkillStar starts. The button is also available in the
+About dialog at any time.
 
 Download
 --------

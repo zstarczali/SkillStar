@@ -47,7 +47,7 @@ export const EN = {
   'Keresés a skill szövegében (Ctrl+F)': 'Search the text of the skill (Ctrl+F)',
   'Kérdezz a skill dokumentumaiból (Ctrl+Shift+A)': 'Ask the documents of the skill (Ctrl+Shift+A)',
   'Váltás sötét és világos téma között (a többi téma a Beállításokban)': 'Switch between the dark and light themes (the other themes are in Settings)',
-  'Adomány': 'Donate',
+  'Vegyél nekem egy kávét': 'Buy me a coffee',
   'A SkillStar ingyenes. Ha hasznos neked, egy kis adománnyal támogathatod a fejlesztést.': 'SkillStar is free. If you find it useful, a small donation supports its development.',
   'Beállítások': 'Settings',
   'Névjegy': 'About',
